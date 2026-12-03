@@ -160,6 +160,10 @@ def handle_click():
         if remaining:
             st.session_state.calib_target = remaining[0]
     else:
+        # make a dataset if there are none
+        if not st.session_state.datasets:
+            st.session_state.datasets.append(new_dataset())
+            st.session_state.active = 0
         ds = st.session_state.datasets[st.session_state.active]
         ds["points"].append([px, py])
         st.session_state.editor_version += 1
